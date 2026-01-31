@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Sleep Optimizer 🐻🌙</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sleep Optimizer 🐻🌙</h1>
+
+        <div class="card">
+            <form action="/calculate" method="post">
+                <label>จะตื่นตอนกี่โมงครับพี่หมี?</label>
+                <input type="time" name="wakeup_time" required value="{{ wakeup_time or '07:00' }}">
+                <button type="submit">คำนวณเลย 🚀</button>
+            </form>
+
+            {% if results %}
+            <div style="margin-top: 20px;">
+                {% for res in results %}
+                <div style="background: rgba(255,191,0,0.1); padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--amber-primary);">
+                    <div style="font-size: 1.2rem; font-weight: bold; color: var(--amber-primary);">ควรนอนตอน: {{ res.bedtime }} น.</div>
+                    <small>นอนครบ {{ res.cycles }} รอบ ({{ res.hours }} ชม.)</small>
+                    
+                    <form action="/save_log" method="post" style="margin-top: 10px;">
+                        <input type="hidden" name="bedtime" value="{{ res.bedtime }}">
+                        <input type="hidden" name="wakeup" value="{{ wakeup_time }}">
+                        <input type="number" name="score" value="8" min="1" max="10" style="width: 50px;">
+                        <button type="submit" style="width: auto; padding: 5px 15px;">บันทึก</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/history" style="color: var(--amber-primary);">📜 ดูประวัติการนอน</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ประวัติการนอน 🐻 - Sleep Optimizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; color: white; }
+        th { color: var(--amber-primary); text-align: left; padding: 12px; border-bottom: 2px solid var(--amber-primary); }
+        td { padding: 12px; border-bottom: 1px solid #333; }
+        .score-badge { background: var(--amber-primary); color: #000; padding: 2px 8px; border-radius: 10px; font-weight: bold; }
+        .btn-delete { background: #ff4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 650px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1 style="margin: 0;">ประวัติการนอน 📜</h1>
+            <a href="/" style="color: var(--amber-primary); text-decoration: none; font-weight: bold;">← กลับหน้าแรก</a>
+        </div>
+
+        <div class="card">
+            {% if logs %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>วัน/เวลา (ไทย)</th>
+                        <th>รายละเอียด</th>
+                        <th>คะแนน</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td style="font-size: 0.85rem;">{{ log.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ log.notes }}</td>
+                        <td><span class="score-badge">{{ log.freshness_score }}</span></td>
+                        <td>
+                            <form action="/delete/{{ log.id }}" method="post" onsubmit="return confirm('จะลบประวัตินี้ใช่ไหมครับพี่หมี?')">
+                                <button type="submit" class="btn-delete">ลบ</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div style="text-align: center; padding: 50px;">
+                <p style="color: #888;">ยังไม่มีประวัติการนอนเลยครับพี่หมี 😴</p>
+                <a href="/" style="color: var(--amber-primary); text-decoration: underline;">เริ่มคำนวณเลย!</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // ระบบ Alert แจ้งเตือน
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('msg') === 'success') {
+            alert('บันทึกสำเร็จแล้วนะพี่หมี! 🐻✨ ขอให้หลับฝันดีครับ');
+        } else if (urlParams.get('msg') === 'deleted') {
+            alert('ลบข้อมูลเรียบร้อยแล้วครับ');
+        }
+    </script>
+</body>
+</html>
